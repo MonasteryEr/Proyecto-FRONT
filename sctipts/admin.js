@@ -65,6 +65,7 @@ form.addEventListener('submit', async (e) => {
             precio: parseFloat(document.getElementById('precio').value),
             categoria: document.getElementById('categoria').value,
             descripcion: document.getElementById('descripcion').value.trim(),
+            en_oferta: document.getElementById('en_oferta').checked,
             imagen_url: urlData.publicUrl
         };
 
