@@ -1,6 +1,6 @@
 // 1. Configuración de Supabase
 const SUPABASE_URL = 'https://dkhhnvwlfanpewdxixgu.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_U8B1Tt4cIQEvFLMYaE53uA_WBj5i825';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRraGhudndsZmFucGV3ZHhpeGd1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNDg1NzEsImV4cCI6MjExMTYyNDU3MX0.iUQ67op3hYAD3d4Z4blRSn8Yl5vEHtTkkFSpiQFz1cs';
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // Referencias al DOM
@@ -49,14 +49,14 @@ form.addEventListener('submit', async (e) => {
 
         // Paso A: Subir imagen al Bucket "productos"
         const { error: errorStorage } = await supabaseClient.storage
-            .from('productos')
+            .from('producto')
             .upload(nombreArchivo, archivo);
 
         if (errorStorage) throw errorStorage;
 
         // Paso B: Obtener URL pública
         const { data: urlData } = supabaseClient.storage
-            .from('productos')
+            .from('producto')
             .getPublicUrl(nombreArchivo);
 
         // Paso C: Insertar registro en la tabla "productos"
@@ -66,11 +66,11 @@ form.addEventListener('submit', async (e) => {
             categoria: document.getElementById('categoria').value,
             descripcion: document.getElementById('descripcion').value.trim(),
             en_oferta: document.getElementById('en_oferta').checked,
-            imagen_url: urlData.publicUrl
+            img: urlData.publicUrl
         };
 
         const { error: errorDB } = await supabaseClient
-            .from('productos')
+            .from('producto')
             .insert([nuevoProducto]);
 
         if (errorDB) throw errorDB;
@@ -92,7 +92,7 @@ form.addEventListener('submit', async (e) => {
 // 5. Cargar y listar productos existentes
 async function cargarProductos() {
     const { data, error } = await supabaseClient
-        .from('productos')
+        .from('producto')
         .select('*')
         .order('id', { ascending: false });
 
@@ -109,7 +109,7 @@ async function cargarProductos() {
     listaProductos.innerHTML = data.map(prod => `
         <div class="item-lista">
             <div class="item-info">
-                <img src="${prod.imagen_url}" alt="${prod.nombre}">
+                <img src="${prod.img}" alt="${prod.nombre}">
                 <div>
                     <strong>${prod.nombre}</strong><br>
                     <span>$${prod.precio} · ${prod.categoria} ${prod.en_oferta ? '🔥' : ''}</span>
@@ -125,7 +125,7 @@ async function eliminarProducto(id) {
     if (!confirm('¿Segura que querés borrar este producto?')) return;
 
     const { error } = await supabaseClient
-        .from('productos')
+        .from('producto')
         .delete()
         .eq('id', id);
 
