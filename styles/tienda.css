@@ -1,6 +1,3 @@
-/* Usa la misma paleta que styles.css:
-   #FFF2F6 fondo | #FFDFE9 rosa tarjetas | #333C4D texto */
-
 .tienda {
     width: 100%;
     max-width: 1200px;
@@ -106,7 +103,7 @@
 
 .card-imagen {
     position: relative;
-    aspect-ratio: 1 / 1;          /* todas las fotos cuadradas, sin deformar la grilla */
+    aspect-ratio: 1 / 1;          
     overflow: hidden;
     border-radius: 14px;
     background-color: #ffffff;
@@ -155,7 +152,6 @@
 .card-descripcion {
     font-size: 14px;
     color: #333c4dcb;
-    /* corta la descripción a 2 líneas */
     display: -webkit-box;
     line-clamp: 2;
     -webkit-line-clamp: 2;
@@ -164,7 +160,7 @@
 }
 
 .card-precio {
-    margin-top: auto;             /* empuja precio y botón al fondo: todas las tarjetas quedan alineadas */
+    margin-top: auto;            
     padding-top: 6px;
     font-size: 20px;
     font-weight: 600;
@@ -206,7 +202,6 @@
 
 .tienda-estado:empty { display: none; }
 
-/* Esqueleto de carga (tarjetas "fantasma" mientras llegan los datos) */
 .card-skeleton {
     height: 340px;
     border-radius: 20px;
