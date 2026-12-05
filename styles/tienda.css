@@ -1,0 +1,235 @@
+/* Usa la misma paleta que styles.css:
+   #FFF2F6 fondo | #FFDFE9 rosa tarjetas | #333C4D texto */
+
+.tienda {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px 40px;
+}
+
+.tienda-titulo {
+    color: #333C4D;
+    font-size: 40px;
+    text-align: center;
+    background-color: #FFDFE9;
+    padding: 5px;
+    margin: 20px -16px;
+}
+
+/* ---------- Filtros ---------- */
+.tienda-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.filtro-busqueda {
+    position: relative;
+    flex: 1 1 240px;
+    max-width: 380px;
+}
+
+.filtro-busqueda i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: #333C4D;
+}
+
+.tienda-filtros input[type="search"],
+.tienda-filtros select {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 16px;
+    color: #333C4D;
+    background-color: #ffffff;
+    border: 1px solid #FFDFE9;
+    border-radius: 15px;
+    outline: none;
+}
+
+.tienda-filtros input[type="search"] { padding-left: 38px; }
+.tienda-filtros select { width: auto; cursor: pointer; }
+
+.tienda-filtros input:focus,
+.tienda-filtros select:focus {
+    border-color: #333C4D;
+}
+
+.filtro-oferta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    color: #333C4D;
+    cursor: pointer;
+}
+
+.filtro-oferta input { width: 18px; height: 18px; accent-color: #333C4D; }
+
+.tienda-contador {
+    text-align: center;
+    font-size: 14px;
+    color: #333c4dcb;
+    margin-bottom: 10px;
+}
+
+/* ---------- Grilla ---------- */
+.tienda-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    padding-top: 10px;
+}
+
+/* ---------- Tarjeta de producto ---------- */
+.card-producto {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: #FFDFE9;
+    border-radius: 20px;
+    padding: 12px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card-producto:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+.card-imagen {
+    position: relative;
+    aspect-ratio: 1 / 1;          /* todas las fotos cuadradas, sin deformar la grilla */
+    overflow: hidden;
+    border-radius: 14px;
+    background-color: #ffffff;
+}
+
+.card-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card-etiqueta {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #e0457b;
+    border-radius: 12px;
+}
+
+.card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    padding: 12px 4px 4px;
+}
+
+.card-categoria {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #333c4dcb;
+}
+
+.card-nombre {
+    font-size: 18px;
+    font-weight: 500;
+    color: #333C4D;
+}
+
+.card-descripcion {
+    font-size: 14px;
+    color: #333c4dcb;
+    /* corta la descripción a 2 líneas */
+    display: -webkit-box;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-precio {
+    margin-top: auto;             /* empuja precio y botón al fondo: todas las tarjetas quedan alineadas */
+    padding-top: 6px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #333C4D;
+}
+
+.card-precio .precio-viejo {
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: line-through;
+    color: #333c4dcb;
+    margin-right: 6px;
+}
+
+.card-boton {
+    margin-top: 8px;
+    padding: 10px;
+    font-size: 16px;
+    color: #333C4D;
+    background-color: #FFF2F6;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.4s;
+}
+
+.card-boton:hover {
+    transform: scale(1.05);
+    background-color: #ffffff;
+}
+
+/* ---------- Estados ---------- */
+.tienda-estado {
+    text-align: center;
+    font-size: 18px;
+    color: #333C4D;
+    padding: 40px 0;
+}
+
+.tienda-estado:empty { display: none; }
+
+/* Esqueleto de carga (tarjetas "fantasma" mientras llegan los datos) */
+.card-skeleton {
+    height: 340px;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #FFDFE9 25%, #ffeef3 50%, #FFDFE9 75%);
+    background-size: 200% 100%;
+    animation: brillo 1.4s infinite;
+}
+
+@keyframes brillo {
+    from { background-position: 200% 0; }
+    to   { background-position: -200% 0; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+    .tienda-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .tienda-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .tienda-titulo { font-size: 30px; }
+}
+
+@media (max-width: 528px) {
+    .tienda-grid { grid-template-columns: 1fr; }
+}

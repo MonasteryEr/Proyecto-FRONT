@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../styles/tienda.css">
+    <link rel="icon" type="image/png" href="../img/logo.png">
+    <title>Tienda | Todo lo que buscas</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../sctipts/tienda.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <div class="spacer">Todo lo que buscas en un solo lugar</div>
+            <a href="../index.html">
+                <img src="../img/logo.png" alt="Todo lo que buscas" class="logo">
+            </a>
+            <div class="session-links">
+                <a href="#"><i class="fa-solid fa-user"></i>Iniciar sesión</a>
+                <a href="crearCuenta.html"><i class="fa-solid fa-user-plus"></i>Registrarse</a>
+                <a href="admin.html">Admin</a>
+            </div>
+        </div>
+
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="hamburger-btn">
+            <i class="fa-solid fa-bars"></i>
+        </label>
+
+        <nav class="nav-links">
+            <div class="link"><a href="../index.html">Pagina principal</a></div>
+            <div class="link"><a href="tienda.html">Tienda</a></div>
+            <div class="link"><a href="#">Categorias</a></div>
+            <div class="link"><a href="#">Ofertas</a></div>
+            <div class="link"><a href="#">Carrito</a></div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="tienda">
+            <h2 class="tienda-titulo">Nuestra tienda</h2>
+
+            <div class="tienda-filtros">
+                <div class="filtro-busqueda">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="buscador" placeholder="Buscar producto..." aria-label="Buscar producto">
+                </div>
+
+                <select id="filtro-categoria" aria-label="Filtrar por categoría">
+                    <option value="todas">Todas las categorías</option>
+                    <option value="bazar">Bazar</option>
+                    <option value="escolar">Escolar</option>
+                    <option value="libreria">Librería</option>
+                    <option value="regaleria">Regalería</option>
+                    <option value="temporada">Temporada</option>
+                </select>
+
+                <label class="filtro-oferta">
+                    <input type="checkbox" id="filtro-oferta">
+                    Solo ofertas
+                </label>
+            </div>
+
+            <p id="contador" class="tienda-contador" aria-live="polite"></p>
+
+            <div id="grilla-productos" class="tienda-grid"></div>
+
+            <p id="estado" class="tienda-estado"></p>
+        </section>
+
+        <a href="https://wa.me/5491141743024?text=Hola,%20quisiera%20hacer%20una%20consulta"
+           class="btn-wsp" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="contacto">
+                <h2>Contacto</h2>
+                <h3><span>Direccion:</span> Pontevedra, Merlo, Bs As</h3>
+                <h3><span>Telefono:</span> +54 11 4174-3024</h3>
+                <h3><span>Horarios:</span> 10:00-13:00, 16:00-21:00, Lunes a Sábados</h3>
+            </div>
+            <div class="redes">
+                <h2>Seguinos en nuestras redes</h2>
+                <a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                <a href="#"><i class="fa-brands fa-facebook"></i> Facebook</a>
+                <a href="#"><i class="fa-brands fa-twitter"></i> Twiter</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
