@@ -36,9 +36,16 @@ function crearTarjeta(prod) {
                 <h3 class="card-nombre">${escapar(prod.nombre)}</h3>
                 <p class="card-descripcion">${escapar(prod.descripcion)}</p>
                 <p class="card-precio">${formatearPrecio(prod.precio)}</p>
-                <button class="card-boton" data-id="${prod.id}">
-                    <i class="fa-solid fa-cart-plus"></i> Agregar
-                </button>
+                <div class="card-acciones">
+                    <div class="card-cantidad">
+                        <button type="button" class="cantidad-btn cantidad-restar" aria-label="Disminuir cantidad">-</button>
+                        <input type="number" class="cantidad-input" value="1" min="1" aria-label="Cantidad">
+                        <button type="button" class="cantidad-btn cantidad-sumar" aria-label="Aumentar cantidad">+</button>
+                    </div>
+                    <button class="card-boton" data-id="${prod.id}">
+                        <i class="fa-solid fa-cart-plus"></i> Agregar
+                    </button>
+                </div>
             </div>
         </article>
     `;
@@ -71,6 +78,17 @@ function aplicarFiltros() {
     renderizar(filtrados);
 }
 
+function agregarProducto(producto, cantidad = 1) {
+    let prod = localStorage.getItem(producto.id);
+    if (prod) {
+        let prodObj = JSON.parse(prod);
+        prodObj.cantidad += cantidad;
+        localStorage.setItem(producto.id, JSON.stringify(prodObj));
+    } else {
+        localStorage.setItem(producto.id, JSON.stringify({ ...producto, cantidad }));
+    }
+}
+
 async function cargarTienda() {
     grilla.innerHTML = '<div class="card-skeleton"></div>'.repeat(8);
 
@@ -95,11 +113,44 @@ filtroCategoria.addEventListener('change', aplicarFiltros);
 filtroOferta.addEventListener('change', aplicarFiltros);
 
 grilla.addEventListener('click', (e) => {
+    const btnSumar = e.target.closest('.cantidad-sumar');
+    if (btnSumar) {
+        const input = btnSumar.closest('.card-cantidad').querySelector('.cantidad-input');
+        const actual = parseInt(input.value, 10);
+        input.value = (isNaN(actual) || actual < 1) ? 1 : actual + 1;
+        return;
+    }
+
+    const btnRestar = e.target.closest('.cantidad-restar');
+    if (btnRestar) {
+        const input = btnRestar.closest('.card-cantidad').querySelector('.cantidad-input');
+        const actual = parseInt(input.value, 10);
+        input.value = (isNaN(actual) || actual <= 1) ? 1 : actual - 1;
+        return;
+    }
+
     const boton = e.target.closest('.card-boton');
     if (!boton) return;
+
+    const tarjeta = boton.closest('.card-producto');
+    const input = tarjeta.querySelector('.cantidad-input');
+    const valor = parseInt(input.value, 10);
+    const cantidad = (isNaN(valor) || valor < 1) ? 1 : valor;
+
     const id = Number(boton.dataset.id);
     const producto = productos.find(p => p.id === id);
-    console.log('Agregar al carrito:', producto); 
+    if (!producto) return;
+
+    agregarProducto(producto, cantidad);
+    input.value = 1;
+
+    clearTimeout(boton._agregadoTimer);
+    boton.classList.add('agregado');
+    boton.innerHTML = '<i class="fa-solid fa-check"></i> Agregado';
+    boton._agregadoTimer = setTimeout(() => {
+        boton.classList.remove('agregado');
+        boton.innerHTML = '<i class="fa-solid fa-cart-plus"></i> Agregar';
+    }, 2000);
 });
 
 document.addEventListener('DOMContentLoaded', cargarTienda);

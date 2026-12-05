@@ -175,8 +175,60 @@
     margin-right: 6px;
 }
 
-.card-boton {
+.card-acciones {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     margin-top: 8px;
+}
+
+.card-cantidad {
+    display: flex;
+    align-items: center;
+    background-color: #FFF2F6;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.cantidad-btn {
+    width: 28px;
+    height: 38px;
+    border: none;
+    background: transparent;
+    color: #333C4D;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.cantidad-btn:hover {
+    background-color: #ffffff;
+}
+
+.cantidad-input {
+    width: 34px;
+    height: 38px;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: #333C4D;
+    outline: none;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.cantidad-input::-webkit-inner-spin-button,
+.cantidad-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.card-boton {
+    flex: 1;
+    min-width: 0;
     padding: 10px;
     font-size: 16px;
     color: #333C4D;
@@ -184,12 +236,22 @@
     border: none;
     border-radius: 15px;
     cursor: pointer;
+    white-space: nowrap;
     transition: all 0.4s;
 }
 
 .card-boton:hover {
     transform: scale(1.05);
     background-color: #ffffff;
+}
+
+.card-boton.agregado {
+    background-color: #2e7d32;
+    color: #ffffff;
+}
+
+.card-boton.agregado:hover {
+    background-color: #256628;
 }
 
 /* ---------- Estados ---------- */

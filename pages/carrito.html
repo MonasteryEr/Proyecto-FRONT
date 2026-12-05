@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../styles/carrito.css">
+    <title>Document</title>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <div class="spacer">Todo lo que buscas en un solo lugar</div>
+            <a href="../index.html">
+                <img src="../img/logo.png" alt="Todo lo que buscas" class="logo">
+            </a>
+            <div class="session-links">
+                <a href="#"><i class="fa-solid fa-user"></i>Iniciar sesión</a>
+                <a href="crearCuenta.html"><i class="fa-solid fa-user-plus"></i>Registrarse</a>
+                <a href="admin.html">Admin</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <h2 class="carrito_titulo">Carrito de compras</h2>
+        <section class="carrito">
+            <div class="carrito-contenedor">
+                <div class="carrito-lista" id="carrito-lista">
+                    
+                </div>
+                <div class="carrito-resumen">
+                    <h3>Resumen del pedido</h3>
+                    <p>Total: $<span id="total-carrito">0.00</span></p>
+                    <button id="btn-comprar" class="btn-comprar">Comprar</button>
+                </div>
+            </div>
+        </section>
+
+</body>
+</html>

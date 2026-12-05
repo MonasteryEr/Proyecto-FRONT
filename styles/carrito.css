@@ -1,0 +1,29 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.carrito_titulo{
+    color: #333C4D;
+    font-size: 40px;
+    text-align: center;
+    background-color: #FFDFE9;
+    padding: 5px;
+    margin: 20px -16px;
+}
+
+.carrito{
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px 40px;
+}
+
+.carrito_container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px 40px;
+}
+
