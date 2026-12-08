@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/
-all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" type="image/png" href="img/logo.png">
     <title>Todo lo que buscas</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="sctipts/index.js" defer></script>
 </head>
 <body>
     <!--------------------------------------- Header ----------------------------->
@@ -20,7 +21,6 @@ all.min.css">
             <div class="session-links">
                 <a href="#"> <i class="fa-solid fa-user"></i>Inciar sesión</a>
                 <a href="pages/crearCuenta.html"> <i class="fa-solid fa-user-plus"></i>Registrarse</a>
-                <a href="pages/admin.html">Admin</a>
             </div>
         </div>
         
@@ -65,73 +65,8 @@ all.min.css">
         
         <!------------------------cartilla de productos---------------------->
         <section class="cartilla">
-            <h2>Productos destacados</h2>
-            <div class="contenedor-productos">
-
-                <div class="producto">
-                    <img src="img/productos/cosa1.jpg" alt="cuaderno c/tapa">
-                    <div class="producto-descripcion">
-                        <h5>Cuaderno con tapa de cuero</h5>
-                        <h4>$7000,00</h4>
-                    </div>
-                </div>
-
-                <div class="producto">
-                    <img src="img/productos/cosa2.jpg" alt="arbol de luces">
-                    <div class="producto-descripcion">
-                        <h5>Arbol de luces</h5>
-                        <h4>$27.000,00</h4>
-                    </div>
-                </div>
-
-                <div class="producto">
-                    <img src="img/productos/cosa3.jpg" alt="adorno navideño">
-                    <div class="producto-descripcion">
-                        <h5>Tubo de bochas para arbol</h5>
-                        <h4>$17.000,00</h4>
-                    </div>
-                </div>
-                <div class="producto">
-                    <img src="img/productos/cosa4.jpg" alt="adorno de luz estrella">
-                    <div class="producto-descripcion">
-                        <h5>Adorno estrella de luces</h5>
-                        <h4>$7.500,00</h4>
-                    </div>
-                </div>
-
-                <div class="producto">
-                    <img src="img/productos/cosa5.jpg" alt="bolso bonito">
-                    <div class="producto-descripcion">
-                        <h5>Cartera simil cuero</h5>
-                        <h4>$55.000,00</h4>
-                    </div>
-                </div>
-                
-                <div class="producto">
-                    <img src="img/productos/cosa6.jpg" alt="mochila segura">
-                    <div class="producto-descripcion">
-                        <h5>Mochila p/notebook</h5>
-                        <h4>$42.000,00</h4>
-                    </div>
-                </div>
-
-                <div class="producto">
-                    <img src="img/productos/cosa7.jpg" alt="botella deportiva">
-                    <div class="producto-descripcion">
-                        <h5>Botella deportiva</h5>
-                        <h4>$9600.00</h4>
-                    </div>
-                </div>
-
-                <div class="producto">
-                    <img src="img/productos/cosa8.jpg" alt="luces colgantes">
-                    <div class="producto-descripcion">
-                        <h5>Luz navideña en tira</h5>
-                        <h4>$23.000,00</h4>
-                    </div>
-                </div>
-
-            </div>
+            <h2>Productos en oferta</h2>
+            <div id="contenedor-productos" class="contenedor-productos"></div>
         </section>
 
         <!------------------------- Banner ---------------------------------->
@@ -150,6 +85,32 @@ all.min.css">
             aria-label="Contactar por WhatsApp">
                 <i class="fa-brands fa-whatsapp"></i>
         </a>
+
+        <dialog id="modal-producto" class="modal-producto">
+            <div class="modal-contenido">
+                <button type="button" id="modal-cerrar" class="modal-cerrar" aria-label="Cerrar">&times;</button>
+                <div class="modal-imagen">
+                    <img id="modal-img" src="" alt="">
+                    <span class="producto-oferta">Oferta</span>
+                </div>
+                <div class="modal-info">
+                    <span id="modal-categoria" class="modal-categoria"></span>
+                    <h3 id="modal-nombre" class="modal-nombre"></h3>
+                    <p id="modal-descripcion" class="modal-descripcion"></p>
+                    <p id="modal-precio" class="modal-precio"></p>
+                    <div class="card-acciones" id="modal-acciones">
+                        <div class="card-cantidad">
+                            <button type="button" class="cantidad-btn cantidad-restar" aria-label="Disminuir cantidad">-</button>
+                            <input type="number" class="cantidad-input" value="1" min="1" aria-label="Cantidad">
+                            <button type="button" class="cantidad-btn cantidad-sumar" aria-label="Aumentar cantidad">+</button>
+                        </div>
+                        <button type="button" class="card-boton" id="modal-boton">
+                            <i class="fa-solid fa-cart-plus"></i> Agregar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </dialog>
 
     </main>
     

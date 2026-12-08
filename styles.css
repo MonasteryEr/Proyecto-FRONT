@@ -187,35 +187,39 @@ body{
 .cartilla .contenedor-productos{
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    /* grid-template-rows: repeat(2 ,1fr); */
     gap: 24px;
-    justify-content: space-between;
-    padding-top: 20px;
+    width: 100%;
+    max-width: 1200px;
+    padding: 20px 16px;
 }
 .cartilla .contenedor-productos .producto{
-    /* width: 23%;
-    min-width: 100px; */
     margin: 15px 0;
     padding: 10px 12px;
     border-radius: 20px;
     background-color: #FFDFE9;
     cursor: pointer;
-    transition: 0.8s ease;
+    transition: 0.4s ease;
     position: relative;
     display: flex;
     flex-direction: column; 
 }
 
 .cartilla .contenedor-productos .producto:hover{
-    transform: scale(1.05);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+.cartilla .contenedor-productos .producto-descripcion{
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
 .cartilla .contenedor-productos .producto h5{
     color: #333C4D;
     font-size: 20px;
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     padding: 5px;
 }
 
@@ -223,13 +227,213 @@ body{
     color: #333C4D;
     font-size: 16px;
     text-align: start;
+    margin-top: auto;
 }
 .cartilla .contenedor-productos .producto img{
     width: 100%;
-    height: 80%;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
     display: block;
     border-radius: 5%;
+}
+
+.producto-oferta{
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #e0457b;
+    border-radius: 12px;
+}
+
+.cartilla .contenedor-productos .productos-estado{
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #333C4D;
+    padding: 30px 0;
+}
+
+/* Acciones carrito en tarjetas y modal */
+.card-acciones{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.card-cantidad{
+    display: flex;
+    align-items: center;
+    background-color: #FFF2F6;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.cantidad-btn{
+    width: 28px;
+    height: 38px;
+    border: none;
+    background: transparent;
+    color: #333C4D;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.cantidad-btn:hover{
+    background-color: #ffffff;
+}
+
+.cantidad-input{
+    width: 34px;
+    height: 38px;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: #333C4D;
+    outline: none;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.cantidad-input::-webkit-inner-spin-button,
+.cantidad-input::-webkit-outer-spin-button{
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.card-boton{
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    font-size: 15px;
+    color: #333C4D;
+    background-color: #FFF2F6;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.4s;
+}
+
+.card-boton i{
+    font-size: 15px;
+}
+
+.card-boton:hover{
+    transform: scale(1.03);
+    background-color: #ffffff;
+}
+
+.card-boton.agregado{
+    background-color: #2e7d32;
+    color: #ffffff;
+}
+
+.card-boton.agregado:hover{
+    background-color: #256628;
+}
+
+/* Modal de producto */
+.modal-producto{
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 20px;
+    max-width: 680px;
+    width: 92%;
+    background-color: #FFDFE9;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+.modal-producto::backdrop{
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.modal-contenido{
+    position: relative;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+}
+
+.modal-cerrar{
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    color: #333C4D;
+}
+
+.modal-imagen{
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: #ffffff;
+}
+
+.modal-imagen img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.modal-imagen .producto-oferta{
+    top: 10px;
+    left: 10px;
+}
+
+.modal-info{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal-categoria{
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #333c4dcb;
+}
+
+.modal-nombre{
+    font-size: 24px;
+    font-weight: 600;
+    color: #333C4D;
+}
+
+.modal-descripcion{
+    font-size: 15px;
+    line-height: 1.4;
+    color: #333c4dcb;
+}
+
+.modal-precio{
+    font-size: 24px;
+    font-weight: 600;
+    color: #333C4D;
+    margin-top: 6px;
+}
+
+@media (max-width: 640px){
+    .modal-contenido{
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
 }
 
 
